@@ -23,11 +23,32 @@ Expected result: `[("Inspect pump pressure", 2), ("Pump maintenance", 1)]`.
 
 The ranker lowercases text, extracts ASCII alphanumeric tokens, and scores passages by the frequency of distinct query terms. Zero-overlap passages are excluded; ties preserve input order. An empty query returns no results. The result limit must be positive.
 
+## Source-aware retrieval (BM25)
+
+```python
+from source_index import SourceIndex
+
+index = SourceIndex({
+    "pump-manual.txt": "Inspect pump pressure before starting.",
+    "weather.txt": "Review the wind forecast.",
+})
+for hit in index.search("pump pressure"):
+    print(hit.passage.source, hit.passage.start_word, hit.passage.text)
+```
+
+The index chunks named documents into overlapping word windows and ranks
+them with BM25 (term rarity, frequency saturation, and length normalization).
+Each result preserves the source ID and zero-based word offset; these
+can be used to locate supporting passages. Scores are ranking signals,
+not confidence probabilities. No matches returns an empty list.
+
+Run all dependency-free tests with `python -m unittest discover -v`.
+
 ## Limitations and next steps
 
 - Lexical matching misses synonyms and can favor repetitive passages.
 - Scores are not calibrated confidence estimates.
 - No generation, cloud integration, authentication or production deployment is implemented by this baseline.
-- Future work: document identifiers and citations, evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
+- Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
