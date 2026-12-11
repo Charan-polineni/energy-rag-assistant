@@ -44,6 +44,22 @@ not confidence probabilities. No matches returns an empty list.
 
 Run all dependency-free tests with `python -m unittest discover -v`.
 
+## Bounded evidence for generation
+
+```python
+from context import build_evidence
+
+bundle = build_evidence(index.search("pump pressure"), max_chars=2000)
+print(bundle.text)
+print(bundle.citations)
+```
+
+This helper packages complete retrieved passages into JSON lines, keeps stable
+source citations, and skips duplicate or oversized entries. Empty evidence
+means a downstream assistant should abstain or retrieve more suitable passages.
+The budget measures serialized characters, not model tokens. Treat document
+text as untrusted data; serialization alone does not prevent prompt injection.
+
 ## Limitations and next steps
 
 - Lexical matching misses synonyms and can favor repetitive passages.
