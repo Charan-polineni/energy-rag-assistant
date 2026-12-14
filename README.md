@@ -19,6 +19,28 @@ print(retrieve("pump pressure", passages, k=2))
 
 Expected result: `[("Inspect pump pressure", 2), ("Pump maintenance", 1)]`.
 
+## Run the local demo
+
+```sh
+python demo.py "pump pressure"
+```
+
+The demo searches three fictional maintenance records and prints matching
+evidence as JSON lines. Each result includes the source filename, its
+zero-based word offset and the passage. Try `--max-chars 100` to see how
+the evidence budget can exclude a passage. The command exits with status
+1 if nothing matches or fits. It runs locally without packages, API keys
+or model calls.
+
+```mermaid
+flowchart LR
+    A[Fictional documents] --> B[Word windows and BM25 index]
+    Q[Search query] --> B
+    B --> C[Ranked passages with source offsets]
+    C --> D[Character budget and deduplication]
+    D --> E[Cited JSON lines or no evidence]
+```
+
 ## Retrieval behavior
 
 The ranker lowercases text, extracts ASCII alphanumeric tokens, and scores passages by the frequency of distinct query terms. Zero-overlap passages are excluded; ties preserve input order. An empty query returns no results. The result limit must be positive.
