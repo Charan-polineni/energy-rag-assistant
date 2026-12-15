@@ -52,6 +52,13 @@ queries return no hits. The missed query, “photovoltaic production,” illustr
 a limitation of lexical matching: the sample record uses “solar” and “output.”
 These results describe a small local fixture.
 
+To compare opt-in domain alias expansion, run `python benchmark.py --expand`.
+The aliases are explicit, one-hop mappings, not semantic embeddings. Expanded results should be measured rather than assumed to improve general retrieval.
+
+## Continuous validation
+
+The Python validation workflow runs the dependency-free test suite and both benchmark modes on Python 3.9 and 3.12 for pull requests and pushes to main. Benchmark output is informational; the small synthetic fixture is not a production quality gate.
+
 ## Retrieval behavior
 
 The ranker lowercases text, extracts ASCII alphanumeric tokens, and scores passages by the frequency of distinct query terms. Zero-overlap passages are excluded; ties preserve input order. An empty query returns no results. The result limit must be positive.
