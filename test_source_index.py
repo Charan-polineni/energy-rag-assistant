@@ -41,3 +41,17 @@ class SourceIndexTests(unittest.TestCase):
     def test_repeated_query_word_not_double_counted(self):
         index = SourceIndex({"manual": "wind turbine"})
         self.assertEqual(index.search("wind wind"), index.search("wind"))
+
+    def test_alias_expansion_is_optional_and_preserves_citations(self):
+        index = SourceIndex({"solar.txt": "solar output", "wind.txt": "wind speed"})
+        self.assertEqual(index.search("photovoltaic"), [])
+        hits = index.search("photovoltaic production",
+                            aliases={"photovoltaic": ("solar",),
+                                     "production": ("output",)})
+        self.assertEqual(hits[0].passage, Passage("solar.txt", 0, "solar output"))
+
+    def test_aliases_are_one_hop_and_deduplicated(self):
+        index = SourceIndex({"a": "solar", "b": "wind"})
+        aliases = {"pv": ("solar", "solar"), "solar": ("wind",)}
+        self.assertEqual(index.search("pv", aliases=aliases), index.search("solar"))
+        self.assertEqual(index.search("gearbox", aliases=aliases), [])
