@@ -41,6 +41,17 @@ flowchart LR
     D --> E[Cited JSON lines or no evidence]
 ```
 
+## Measure retrieval on the demo data
+
+Run `python benchmark.py` to score BM25 on five labeled questions and two
+out-of-scope queries. Hit rate@3 is the share with the expected source in the
+top three. MRR@3 rewards putting that source earlier and scores a miss as zero.
+
+The synthetic benchmark returns 0.80 for both metrics. Both out-of-scope
+queries return no hits. The missed query, “photovoltaic production,” illustrates
+a limitation of lexical matching: the sample record uses “solar” and “output.”
+These results describe a small local fixture.
+
 ## Retrieval behavior
 
 The ranker lowercases text, extracts ASCII alphanumeric tokens, and scores passages by the frequency of distinct query terms. Zero-overlap passages are excluded; ties preserve input order. An empty query returns no results. The result limit must be positive.
