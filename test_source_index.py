@@ -55,3 +55,19 @@ class SourceIndexTests(unittest.TestCase):
         aliases = {"pv": ("solar", "solar"), "solar": ("wind",)}
         self.assertEqual(index.search("pv", aliases=aliases), index.search("solar"))
         self.assertEqual(index.search("gearbox", aliases=aliases), [])
+
+    def test_chunking_normalizes_whitespace_and_keeps_partial_tail(self):
+        index = SourceIndex({"manual": "a  b\nc d e f g"}, chunk_size=4, overlap=2)
+        self.assertEqual(index.passages, (
+            Passage("manual", 0, "a b c d"),
+            Passage("manual", 2, "c d e f"),
+            Passage("manual", 4, "e f g"),
+        ))
+
+    def test_chunking_without_overlap(self):
+        index = SourceIndex({"manual": "a b c d e"}, chunk_size=2, overlap=0)
+        self.assertEqual(index.passages, (
+            Passage("manual", 0, "a b"),
+            Passage("manual", 2, "c d"),
+            Passage("manual", 4, "e"),
+        ))
