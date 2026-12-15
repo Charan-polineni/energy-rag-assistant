@@ -39,11 +39,19 @@ class SourceIndex:
         self._average = sum(self._lengths) / len(self._lengths) if self._lengths else 0
         self._df = Counter(term for counts in self._counts for term in counts)
 
-    def search(self, query, k=3):
-        """Return up to k positive BM25 hits (ties retain document order)."""
+    def search(self, query, k=3, *, aliases=None):
+        """Return positive BM25 hits, optionally expanding explicit token aliases.
+
+        Aliases map query tokens to iterables of alternative tokens. Expansion
+        is one hop only; original terms are retained and duplicates removed.
+        """
         if k < 1:
             raise ValueError("k must be positive")
         terms = set(tokenize(query))
+        if aliases:
+            terms |= {alternative for term in terms
+                      for alias in aliases.get(term, ())
+                      for alternative in tokenize(alias)}
         if not self._average or not terms:
             return []
         hits = []
