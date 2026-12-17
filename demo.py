@@ -13,15 +13,23 @@ DOCUMENTS = {
 }
 
 
+# Illustrative domain vocabulary used by the demo and benchmark.
+DOMAIN_ALIASES = {"photovoltaic": ("solar",), "production": ("output",)}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="Question to search for")
     parser.add_argument("--max-chars", type=int, default=4000,
                         help="Maximum serialized evidence characters")
+    parser.add_argument("--expand", action="store_true",
+                        help="Enable illustrative domain aliases")
     args = parser.parse_args(argv)
     if args.max_chars < 0:
         parser.error("--max-chars must be nonnegative")
-    bundle = build_evidence(SourceIndex(DOCUMENTS).search(args.query), args.max_chars)
+    aliases = DOMAIN_ALIASES if args.expand else None
+    hits = SourceIndex(DOCUMENTS).search(args.query, aliases=aliases)
+    bundle = build_evidence(hits, args.max_chars)
     if not bundle.citations:
         print("No evidence found within the budget.", file=sys.stderr)
         return 1
