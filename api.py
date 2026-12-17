@@ -1,0 +1,99 @@
+"""A localhost-only HTTP demo for cited energy evidence; no cloud services."""
+import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+
+from answer import answer_question
+from demo import DOCUMENTS, DOMAIN_ALIASES
+from source_index import SourceIndex
+
+MAX_REQUEST_BYTES = 8192
+INDEX = SourceIndex(DOCUMENTS)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def setup(self):
+        self.request.settimeout(5)
+        super().setup()
+
+    def log_message(self, format, *args):
+        # Do not record user queries, headers, or paths.
+        pass
+
+    def reply(self, status, payload):
+        body = json.dumps(payload, ensure_ascii=True).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/health":
+            self.reply(200, {"status": "ok", "mode": "local-evidence-only"})
+        else:
+            self.reply(404, {"error": "not_found"})
+
+    def do_POST(self):
+        if self.path != "/v1/answer":
+            self.reply(404, {"error": "not_found"})
+            return
+        if self.headers.get_content_type() != "application/json":
+            self.reply(415, {"error": "expected_application_json"})
+            return
+        if self.headers.get("Transfer-Encoding"):
+            self.reply(400, {"error": "unsupported_transfer_encoding"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            self.reply(400, {"error": "invalid_content_length"})
+            return
+        if not 0 < length <= MAX_REQUEST_BYTES:
+            self.reply(413 if length > MAX_REQUEST_BYTES else 400,
+                       {"error": "invalid_request_size"})
+            return
+        try:
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ValueError("incomplete body")
+            data = json.loads(raw.decode("utf-8"))
+        except (ValueError, TimeoutError, RecursionError):
+            self.reply(400, {"error": "invalid_json"})
+            return
+        if not isinstance(data, dict) or set(data) - {"query", "expand", "k", "max_chars"}:
+            self.reply(400, {"error": "invalid_fields"})
+            return
+        query = data.get("query")
+        expand = data.get("expand", False)
+        k = data.get("k", 3)
+        max_chars = data.get("max_chars", 4000)
+        if (not isinstance(query, str) or not query.strip() or len(query) > 1000
+                or type(expand) is not bool
+                or type(k) is not int or not 1 <= k <= 5
+                or type(max_chars) is not int or not 0 <= max_chars <= 4000):
+            self.reply(400, {"error": "invalid_parameters"})
+            return
+        result = answer_question(INDEX, query, k=k, max_chars=max_chars,
+                                 aliases=DOMAIN_ALIASES if expand else None)
+        self.reply(200, result)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8080)
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535")
+    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+        print(f"Local demo listening on http://127.0.0.1:{args.port}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

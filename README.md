@@ -1,6 +1,6 @@
 # Energy RAG Assistant
 
-A small Python prototype for retrieving relevant passages from energy operations documents. The current implementation is a lexical baseline, not a deployed LLM or vector-search service.
+A local Python prototype for retrieving cited evidence from fictional energy operations documents. It provides a CLI, a loopback HTTP API, and a reproducible lexical retrieval benchmark. It is an evidence-only baseline, not a deployed LLM or vector-search service.
 
 ## Quick start
 
@@ -45,6 +45,47 @@ To demonstrate domain vocabulary expansion, run
 `python demo.py "photovoltaic production" --expand`. The optional flag
 maps the two query terms to “solar” and “output” while preserving the
 original terms. Both the demo and benchmark share these illustrative aliases.
+
+## Run the local HTTP demo
+
+Start the dependency-free server in a terminal:
+
+```bash
+python api.py --port 8080
+```
+
+From another terminal:
+
+```bash
+curl http://127.0.0.1:8080/health
+curl -X POST http://127.0.0.1:8080/v1/answer \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"pump pressure"}'
+```
+
+The answer endpoint returns a structured JSON result containing `status`,
+`answer`, `citations` (source filename, zero-based word offset and verbatim
+passage), and `reason`. With evidence, the answer is the retrieved passage text,
+not generated advice. With no matching or budget-fitting evidence, the status
+is `abstained` and the answer is null. Optional fields: `expand` (default false),
+`k` (1–5, default 3), and `max_chars` (0–4000, default 4000). The character
+budget applies to the serialized evidence, not the entire HTTP response.
+
+```mermaid
+flowchart LR
+    Q[JSON question] --> V[Validate input]
+    V --> B[BM25 and optional aliases]
+    B --> E[Bounded evidence]
+    E --> A[Verbatim passages and citations]
+    E --> N[Abstain if no evidence fits]
+```
+
+The server is bound to 127.0.0.1 and accepts requests up to 8 KiB, with a
+1000-character query limit. It has no authentication, TLS, production rate
+limiting, or entitlement checks. Do not expose this reference server on a
+network or use confidential operational documents. No external API calls or
+credentials are needed; the legacy requirements list is not needed or
+validated for this dependency-free demo.
 
 ## Measure retrieval on the demo data
 
@@ -107,7 +148,7 @@ text as untrusted data; serialization alone does not prevent prompt injection.
 
 - Lexical matching misses synonyms and can favor repetitive passages.
 - Scores are not calibrated confidence estimates.
-- No generation, cloud integration, authentication or production deployment is implemented by this baseline.
+- No LLM generation, cloud integration, authentication or production deployment is implemented by this baseline. The local API returns verbatim evidence, which is not a guarantee that the question is answered.
 - Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
