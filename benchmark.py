@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from demo import DOCUMENTS
+from demo import DOCUMENTS, DOMAIN_ALIASES
 from source_index import SourceIndex
 
 
@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--expand", action="store_true",
                         help="Enable illustrative domain aliases")
     args = parser.parse_args()
-    aliases = {"photovoltaic": ("solar",), "production": ("output",)} if args.expand else None
+    aliases = DOMAIN_ALIASES if args.expand else None
     index = SourceIndex(DOCUMENTS)
     ranks = []
     for query, expected in CASES:

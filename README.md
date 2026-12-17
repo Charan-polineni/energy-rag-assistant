@@ -41,6 +41,11 @@ flowchart LR
     D --> E[Cited JSON lines or no evidence]
 ```
 
+To demonstrate domain vocabulary expansion, run
+`python demo.py "photovoltaic production" --expand`. The optional flag
+maps the two query terms to “solar” and “output” while preserving the
+original terms. Both the demo and benchmark share these illustrative aliases.
+
 ## Measure retrieval on the demo data
 
 Run `python benchmark.py` to score BM25 on five labeled questions and two
@@ -50,6 +55,7 @@ top three. MRR@3 rewards putting that source earlier and scores a miss as zero.
 The synthetic benchmark returns 0.80 for both metrics. Both out-of-scope
 queries return no hits. The missed query, “photovoltaic production,” illustrates
 a limitation of lexical matching: the sample record uses “solar” and “output.”
+Run `python benchmark.py --expand` to repeat the benchmark with those aliases.
 These results describe a small local fixture.
 
 ## Retrieval behavior

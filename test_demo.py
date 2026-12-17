@@ -38,3 +38,12 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("--max-chars must be nonnegative", result.stderr)
+
+    def test_domain_expansion_is_opt_in(self):
+        baseline = self.run_demo("photovoltaic production")
+        self.assertEqual(baseline.returncode, 1)
+        expanded = self.run_demo("photovoltaic production", "--expand")
+        self.assertEqual(expanded.returncode, 0, expanded.stderr)
+        self.assertEqual(json.loads(expanded.stdout)["source"], "solar-log.txt")
+        unmatched = self.run_demo("gearbox lubricant", "--expand")
+        self.assertEqual(unmatched.returncode, 1)
