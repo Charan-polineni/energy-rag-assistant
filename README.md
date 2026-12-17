@@ -56,7 +56,11 @@ The synthetic benchmark returns 0.80 for both metrics. Both out-of-scope
 queries return no hits. The missed query, “photovoltaic production,” illustrates
 a limitation of lexical matching: the sample record uses “solar” and “output.”
 Run `python benchmark.py --expand` to repeat the benchmark with those aliases.
-These results describe a small local fixture.
+These results describe a small local fixture. The optional aliases are explicit, one-hop mappings, not semantic embeddings; expanded results should be measured rather than assumed to improve general retrieval.
+
+## Continuous validation
+
+The Python validation workflow runs the dependency-free test suite and both benchmark modes on Python 3.9 and 3.12 for pull requests and pushes to main. Benchmark output is informational; the small synthetic fixture is not a production quality gate.
 
 ## Retrieval behavior
 
