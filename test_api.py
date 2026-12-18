@@ -86,6 +86,27 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/v1/answer", b"x" * (MAX_REQUEST_BYTES + 1))[0], 413)
         self.assertEqual(self.request("POST", "/v1/answer", "x", "text/plain")[0], 415)
 
+    def test_duplicate_json_fields_are_rejected(self):
+        for raw in ('{"query":"solar","query":"pump"}',
+                    '{"query":"solar","expand":false,"expand":true}'):
+            with self.subTest(raw=raw):
+                self.assertEqual(self.request("POST", "/v1/answer", raw),
+                                 (400, {"error": "invalid_json"}))
+
+    def test_duplicate_content_length_is_rejected(self):
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            conn.putrequest("POST", "/v1/answer")
+            conn.putheader("Content-Type", "application/json")
+            conn.putheader("Content-Length", "2")
+            conn.putheader("Content-Length", "4")
+            conn.endheaders(b"{}")
+            response = conn.getresponse()
+            self.assertEqual(response.status, 400)
+            self.assertEqual(json.loads(response.read()), {"error": "invalid_content_length"})
+        finally:
+            conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,16 @@ MAX_REQUEST_BYTES = 8192
 INDEX = SourceIndex(DOCUMENTS)
 
 
+def reject_duplicate_keys(pairs):
+    """Reject ambiguous JSON objects rather than silently overwriting fields."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
         self.request.settimeout(5)
@@ -43,11 +53,15 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get_content_type() != "application/json":
             self.reply(415, {"error": "expected_application_json"})
             return
-        if self.headers.get("Transfer-Encoding"):
+        if self.headers.get_all("Transfer-Encoding"):
             self.reply(400, {"error": "unsupported_transfer_encoding"})
             return
+        lengths = self.headers.get_all("Content-Length", [])
+        if len(lengths) != 1:
+            self.reply(400, {"error": "invalid_content_length"})
+            return
         try:
-            length = int(self.headers.get("Content-Length", ""))
+            length = int(lengths[0])
         except ValueError:
             self.reply(400, {"error": "invalid_content_length"})
             return
@@ -59,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.rfile.read(length)
             if len(raw) != length:
                 raise ValueError("incomplete body")
-            data = json.loads(raw.decode("utf-8"))
+            data = json.loads(raw.decode("utf-8"), object_pairs_hook=reject_duplicate_keys)
         except (ValueError, TimeoutError, RecursionError):
             self.reply(400, {"error": "invalid_json"})
             return
