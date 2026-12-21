@@ -5,10 +5,12 @@ import json
 
 from answer import answer_question
 from demo import DOCUMENTS, DOMAIN_ALIASES
+from grounded_generation import MockExtractiveAdapter, generate_grounded_answer
 from source_index import SourceIndex
 
 MAX_REQUEST_BYTES = 8192
 INDEX = SourceIndex(DOCUMENTS)
+MODEL_ADAPTER = MockExtractiveAdapter()
 
 
 def reject_duplicate_keys(pairs):
@@ -47,9 +49,10 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(404, {"error": "not_found"})
 
     def do_POST(self):
-        if self.path != "/v1/answer":
+        if self.path not in ("/v1/answer", "/v1/grounded-answer"):
             self.reply(404, {"error": "not_found"})
             return
+        grounded_mode = self.path == "/v1/grounded-answer"
         if self.headers.get_content_type() != "application/json":
             self.reply(415, {"error": "expected_application_json"})
             return
@@ -90,9 +93,22 @@ class Handler(BaseHTTPRequestHandler):
                 or type(max_chars) is not int or not 0 <= max_chars <= 4000):
             self.reply(400, {"error": "invalid_parameters"})
             return
-        result = answer_question(INDEX, query, k=k, max_chars=max_chars,
-                                 aliases=DOMAIN_ALIASES if expand else None)
-        self.reply(200, result)
+        aliases = DOMAIN_ALIASES if expand else None
+        if grounded_mode:
+            result = generate_grounded_answer(
+                INDEX, query, MODEL_ADAPTER, k=k, max_chars=max_chars,
+                aliases=aliases,
+            )
+            payload = {
+                "status": result.status,
+                "reason": result.reason,
+                "answer": result.answer,
+                "citations": list(result.citations),
+            }
+        else:
+            payload = answer_question(INDEX, query, k=k, max_chars=max_chars,
+                                      aliases=aliases)
+        self.reply(200, payload)
 
 
 def main():
