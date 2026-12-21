@@ -5,15 +5,16 @@ accepts only verbatim evidence spans; it is a safety baseline, not a claim
 that semantic entailment can be proven by string matching.
 """
 from dataclasses import dataclass
+from typing import Optional
 import json
 
 
 @dataclass(frozen=True)
 class GroundedResult:
     status: str
-    answer: str | None
+    answer: Optional[str]
     citations: tuple
-    reason: str | None = None
+    reason: Optional[str] = None
 
 
 class MockExtractiveAdapter:
