@@ -156,3 +156,13 @@ Use synthetic or authorized documents only; do not commit operational secrets or
 ## Mock-first grounded generation
 
 A provider-neutral adapter contract demonstrates grounded generation, citation validation, abstention, and evidence-only fallback without cloud calls. Run `python -m unittest -v test_grounded_generation`. See [the contract and limitations](docs/mock-first-grounded-generation.md). This is a deterministic mock, not a live LLM or Bedrock integration.
+
+Start the same server and POST to `/v1/grounded-answer` to exercise the deterministic mock adapter through the HTTP boundary:
+
+```sh
+curl -X POST http://127.0.0.1:8080/v1/grounded-answer \\
+  -H 'Content-Type: application/json' \\
+  -d '{"query":"pump pressure"}'
+```
+
+This route is an offline contract demonstration only. It is not a live model or Bedrock integration; see [the generation contract and limitations](docs/mock-first-grounded-generation.md).
