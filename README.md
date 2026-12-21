@@ -152,3 +152,7 @@ text as untrusted data; serialization alone does not prevent prompt injection.
 - Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
+
+## Mock-first grounded generation
+
+A provider-neutral adapter contract demonstrates grounded generation, citation validation, abstention, and evidence-only fallback without cloud calls. Run `python -m unittest -v test_grounded_generation`. See [the contract and limitations](docs/mock-first-grounded-generation.md). This is a deterministic mock, not a live LLM or Bedrock integration.
