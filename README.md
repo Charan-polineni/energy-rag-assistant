@@ -4,7 +4,19 @@ A local Python prototype for retrieving cited evidence from fictional energy ope
 
 ## Quick start
 
-Python 3.9+; the retrieval module and its tests use only the standard library.
+Python 3.9+; the retrieval module and its tests use only the standard library. The core retrieval demo has no API key, model download, cloud account or paid service requirement.
+
+Clone the repository and run the complete local validation:
+
+```bash
+git clone https://github.com/Charan-polineni/energy-rag-assistant.git
+cd energy-rag-assistant
+python -m unittest discover -v
+python benchmark.py
+python benchmark.py --expand
+```
+
+The benchmark prints Hit Rate@3 and MRR@3 for the five labeled synthetic questions, plus out-of-scope query behavior. The fixture is intentionally small; use it to reproduce the baseline, not to infer production retrieval quality.
 
 ```bash
 python -m unittest -v test_retrieval
@@ -32,14 +44,9 @@ the evidence budget can exclude a passage. The command exits with status
 1 if nothing matches or fits. It runs locally without packages, API keys
 or model calls.
 
-```mermaid
-flowchart LR
-    A[Fictional documents] --> B[Word windows and BM25 index]
-    Q[Search query] --> B
-    B --> C[Ranked passages with source offsets]
-    C --> D[Character budget and deduplication]
-    D --> E[Cited JSON lines or no evidence]
-```
+![Energy RAG Assistant architecture](docs/architecture.svg)
+
+*The pipeline returns verbatim source passages with offsets. If no suitable evidence fits the configured budget, it abstains instead of inventing an answer.*
 
 To demonstrate domain vocabulary expansion, run
 `python demo.py "photovoltaic production" --expand`. The optional flag
