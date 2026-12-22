@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc">
+<title id="title">Energy RAG Assistant architecture</title>
+<desc id="desc">Fictional source documents are chunked and indexed. A question is validated, sent to BM25 retrieval, and returned as bounded evidence with source offsets. The response includes verbatim citations or abstains when evidence is missing.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity=".35"/></filter>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="1440" height="560" rx="28" fill="url(#bg)"/>
+<text x="72" y="70" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">Evidence-first retrieval pipeline</text>
+<text x="72" y="104" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="16">Local prototype · lexical BM25 · source-aware citations · explicit abstention</text>
+<g filter="url(#shadow)" font-family="Inter,Arial,sans-serif">
+  <rect x="72" y="190" width="220" height="150" rx="18" fill="#1e293b" stroke="#475569"/>
+  <text x="96" y="229" fill="#93c5fd" font-size="14" font-weight="700">INPUT</text>
+  <text x="96" y="265" fill="#f8fafc" font-size="21" font-weight="700">Source docs</text>
+  <text x="96" y="296" fill="#cbd5e1" font-size="15">Fictional energy</text>
+  <text x="96" y="318" fill="#cbd5e1" font-size="15">operations records</text>
+  <rect x="355" y="190" width="220" height="150" rx="18" fill="#1e293b" stroke="#475569"/>
+  <text x="379" y="229" fill="#93c5fd" font-size="14" font-weight="700">INDEX</text>
+  <text x="379" y="265" fill="#f8fafc" font-size="21" font-weight="700">Chunk + index</text>
+  <text x="379" y="296" fill="#cbd5e1" font-size="15">Word windows</text>
+  <text x="379" y="318" fill="#cbd5e1" font-size="15">Source offsets</text>
+  <rect x="638" y="190" width="220" height="150" rx="18" fill="url(#blue)" stroke="#60a5fa"/>
+  <text x="662" y="229" fill="#dbeafe" font-size="14" font-weight="700">RETRIEVAL</text>
+  <text x="662" y="265" fill="#ffffff" font-size="21" font-weight="700">BM25 search</text>
+  <text x="662" y="296" fill="#dbeafe" font-size="15">Term relevance</text>
+  <text x="662" y="318" fill="#dbeafe" font-size="15">Optional aliases</text>
+  <rect x="921" y="190" width="220" height="150" rx="18" fill="#1e293b" stroke="#475569"/>
+  <text x="945" y="229" fill="#5eead4" font-size="14" font-weight="700">EVIDENCE</text>
+  <text x="945" y="265" fill="#f8fafc" font-size="21" font-weight="700">Bounded bundle</text>
+  <text x="945" y="296" fill="#cbd5e1" font-size="15">Deduplicated text</text>
+  <text x="945" y="318" fill="#cbd5e1" font-size="15">Citations + offsets</text>
+  <rect x="1204" y="165" width="164" height="95" rx="16" fill="url(#teal)" stroke="#5eead4"/>
+  <text x="1228" y="201" fill="#ccfbf1" font-size="13" font-weight="700">SUPPORTED</text>
+  <text x="1228" y="230" fill="#ffffff" font-size="19" font-weight="700">Cited result</text>
+  <rect x="1204" y="285" width="164" height="95" rx="16" fill="#7f1d1d" stroke="#fca5a5"/>
+  <text x="1228" y="321" fill="#fecaca" font-size="13" font-weight="700">NO EVIDENCE</text>
+  <text x="1228" y="350" fill="#ffffff" font-size="19" font-weight="700">Abstain</text>
+</g>
+<g fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)">
+  <path d="M292 265 H347"/><path d="M575 265 H630"/><path d="M858 265 H913"/><path d="M1141 245 H1196"/><path d="M1141 285 H1172 V332 H1196"/>
+</g>
+<g font-family="Inter,Arial,sans-serif">
+  <rect x="638" y="410" width="220" height="70" rx="14" fill="#172554" stroke="#60a5fa"/>
+  <text x="748" y="438" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="700">QUESTION</text>
+  <text x="748" y="461" text-anchor="middle" fill="#f8fafc" font-size="16">Validated input</text>
+  <path d="M748 410 V350" fill="none" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="72" y="525" fill="#94a3b8" font-size="13">No LLM generation or cloud dependency in this baseline. Evidence is returned verbatim; absence of evidence is not filled with a guess.</text>
+</g>
+</svg>
