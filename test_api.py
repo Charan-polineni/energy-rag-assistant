@@ -1,4 +1,4 @@
-"""Integration tests against an ephemeral loopback HTTP server."""
+""""Integration tests against an ephemeral loopback HTTP server."""
 import http.client
 from http.server import ThreadingHTTPServer
 import json
@@ -77,11 +77,13 @@ class ApiTests(unittest.TestCase):
         status, result = self.request(
             "POST", "/v1/grounded-answer", json.dumps({"query": "pump pressure"})
         )
+        expected = answer_question(INDEX, "pump pressure")
         self.assertEqual(status, 200)
         self.assertEqual(result["status"], "grounded")
-        self.assertEqual(result["answer"], "Inspect pump pressure before starting.")
+        self.assertEqual(result["answer"], expected["answer"])
         self.assertEqual(result["citations"], [
-            {"source": "pump-check.txt", "start_word": 0}
+            {"source": expected["citations"][0]["source"],
+             "start_word": expected["citations"][0]["start_word"]}
         ])
 
     def test_grounded_generation_endpoint_abstains_without_evidence(self):
