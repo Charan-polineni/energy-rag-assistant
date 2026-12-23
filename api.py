@@ -7,10 +7,10 @@ from answer import answer_question
 from demo import DOCUMENTS, DOMAIN_ALIASES
 from grounded_generation import generate_grounded_answer
 from bedrock_adapter import create_adapter_from_env
-from source_index import SourceIndex
+from sqlite_vector_index import create_retriever_from_env
 
 MAX_REQUEST_BYTES = 8192
-INDEX = SourceIndex(DOCUMENTS)
+INDEX = create_retriever_from_env(DOCUMENTS)
 MODEL_ADAPTER = create_adapter_from_env()
 
 
@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.reply(200, {"status": "ok", "generation_provider": getattr(MODEL_ADAPTER, "provider", "mock")})
+            self.reply(200, {"status": "ok", "generation_provider": getattr(MODEL_ADAPTER, "provider", "mock"), "retrieval_provider": getattr(INDEX, "provider", "bm25")})
         else:
             self.reply(404, {"error": "not_found"})
 
