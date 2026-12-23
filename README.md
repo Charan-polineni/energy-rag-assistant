@@ -166,3 +166,20 @@ curl -X POST http://127.0.0.1:8080/v1/grounded-answer \\
 ```
 
 This route is an offline contract demonstration only. It is not a live model or Bedrock integration; see [the generation contract and limitations](docs/mock-first-grounded-generation.md).
+
+## Optional live Amazon Bedrock generation
+
+The default provider remains the deterministic offline mock. To enable a live Claude call through Amazon Bedrock, install the optional SDK and configure AWS credentials using your normal AWS profile, IAM role, or environment-based credential chain:
+
+```bash
+python -m pip install -r requirements-bedrock.txt
+export ENERGY_RAG_GENERATION_PROVIDER=bedrock
+export AWS_REGION=us-east-1
+# Optional override; default is Claude 3.5 Haiku on Bedrock
+export BEDROCK_MODEL_ID=anthropic.claude-3-5-haiku-20241022-v1:0
+python api.py --port 8080
+```
+
+On Windows PowerShell, use `$env:ENERGY_RAG_GENERATION_PROVIDER="bedrock"` and `$env:AWS_REGION="us-east-1"`. The AWS identity needs permission to invoke the selected Bedrock model in that region. Do not commit AWS keys or other credentials.
+
+The live adapter sends the retrieved evidence to Claude and asks it to select one complete verbatim passage. The existing citation validator remains authoritative: generated paraphrases, unsupported citations, malformed responses, and provider failures are rejected and fall back to evidence-only output. This is intentionally conservative extractive generation; it does not yet claim semantic entailment or free-form synthesis. Live Bedrock calls can incur AWS charges. The offline test suite uses a fake Bedrock client and makes no cloud calls.
