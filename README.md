@@ -1,6 +1,6 @@
 # Energy RAG Assistant
 
-A local Python prototype for retrieving cited evidence from fictional energy operations documents. It provides a CLI, a loopback HTTP API, and a reproducible lexical retrieval benchmark. It is an evidence-only baseline, not a deployed LLM or vector-search service.
+A local Python RAG prototype for fictional energy operations documents. It provides BM25 lexical retrieval, source-aware evidence, a loopback HTTP API, a reproducible retrieval benchmark, and an optional Amazon Bedrock Claude adapter for conservative extractive generation. It is not yet an embedding-based vector-search service or a production deployment.
 
 ## Quick start
 
@@ -148,7 +148,7 @@ text as untrusted data; serialization alone does not prevent prompt injection.
 
 - Lexical matching misses synonyms and can favor repetitive passages.
 - Scores are not calibrated confidence estimates.
-- No LLM generation, cloud integration, authentication or production deployment is implemented by this baseline. The local API returns verbatim evidence, which is not a guarantee that the question is answered.
+- The default path is offline and evidence-only. An optional live Bedrock Claude adapter is available for extractive generation, but embeddings, vector search, semantic entailment checks, authentication and production deployment are not implemented.
 - Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
