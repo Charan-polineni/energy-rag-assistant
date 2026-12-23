@@ -46,6 +46,34 @@ class GroundedGenerationTests(unittest.TestCase):
         self.assertEqual(result.status, "evidence_fallback")
         self.assertNotIn("safe", result.answer)
 
+    def test_all_citations_must_support_the_answer(self):
+        class MixedCitationAdapter:
+            def generate(self, question, evidence):
+                return {"answer": "Inspect pump pressure",
+                        "citations": [
+                            {"source": "pump.txt", "start_word": 0},
+                            {"source": "weather.txt", "start_word": 0},
+                        ]}
+
+        result = generate_grounded_answer(
+            self.index, "pump pressure", MixedCitationAdapter()
+        )
+        self.assertEqual(result.status, "evidence_fallback")
+        self.assertNotIn("Inspect pump pressure", result.answer)
+        self.assertEqual(result.reason, "model_output_rejected_or_unavailable")
+
+    def test_boolean_offset_is_not_accepted_as_integer(self):
+        class BooleanOffsetAdapter:
+            def generate(self, question, evidence):
+                return {"answer": "Inspect pump pressure",
+                        "citations": [{"source": "pump.txt", "start_word": True}]}
+
+        result = generate_grounded_answer(
+            self.index, "pump pressure", BooleanOffsetAdapter()
+        )
+        self.assertEqual(result.status, "evidence_fallback")
+        self.assertEqual(result.reason, "model_output_rejected_or_unavailable")
+
     def test_no_retrieval_evidence_abstains(self):
         result = generate_grounded_answer(
             self.index, "unrelated gearbox", MockExtractiveAdapter()
