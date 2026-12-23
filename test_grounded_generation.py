@@ -59,7 +59,7 @@ class GroundedGenerationTests(unittest.TestCase):
             self.index, "pump pressure", MixedCitationAdapter()
         )
         self.assertEqual(result.status, "evidence_fallback")
-        self.assertNotIn("Inspect pump pressure", result.answer)
+        self.assertEqual(result.answer, "Inspect pump pressure before restart.")
         self.assertEqual(result.reason, "model_output_rejected_or_unavailable")
 
     def test_boolean_offset_is_not_accepted_as_integer(self):
