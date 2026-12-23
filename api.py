@@ -5,12 +5,13 @@ import json
 
 from answer import answer_question
 from demo import DOCUMENTS, DOMAIN_ALIASES
-from grounded_generation import MockExtractiveAdapter, generate_grounded_answer
+from grounded_generation import generate_grounded_answer
+from bedrock_adapter import create_adapter_from_env
 from source_index import SourceIndex
 
 MAX_REQUEST_BYTES = 8192
 INDEX = SourceIndex(DOCUMENTS)
-MODEL_ADAPTER = MockExtractiveAdapter()
+MODEL_ADAPTER = create_adapter_from_env()
 
 
 def reject_duplicate_keys(pairs):
@@ -44,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.reply(200, {"status": "ok", "mode": "local-evidence-only"})
+            self.reply(200, {"status": "ok", "generation_provider": getattr(MODEL_ADAPTER, "provider", "mock")})
         else:
             self.reply(404, {"error": "not_found"})
 
