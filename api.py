@@ -1,4 +1,4 @@
-"""A localhost-only HTTP demo for cited energy evidence; no cloud services."""
+"""A localhost-only HTTP demo for cited energy evidence and optional Bedrock generation."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
