@@ -1,6 +1,6 @@
 # Energy RAG Assistant
 
-A local Python RAG prototype for fictional energy operations documents. It provides BM25 lexical retrieval, source-aware evidence, a loopback HTTP API, a reproducible retrieval benchmark, and an optional Amazon Bedrock Claude adapter for conservative extractive generation. It is not yet an embedding-based vector-search service or a production deployment.
+A local Python RAG prototype for fictional energy operations documents. It provides BM25 lexical retrieval by default, optional Amazon Titan embeddings with a persistent SQLite vector index, source-aware evidence, a loopback HTTP API, a reproducible retrieval benchmark, and optional Claude generation through Amazon Bedrock. It is not a production deployment.
 
 ## Quick start
 
@@ -148,7 +148,7 @@ text as untrusted data; serialization alone does not prevent prompt injection.
 
 - Lexical matching misses synonyms and can favor repetitive passages.
 - Scores are not calibrated confidence estimates.
-- The default path is offline and evidence-only. An optional live Bedrock Claude adapter is available for extractive generation, but embeddings, vector search, semantic entailment checks, authentication and production deployment are not implemented.
+- The default path is offline BM25 and evidence-only. Optional Bedrock modes provide Titan embeddings with local SQLite vector retrieval and Claude extractive generation. Semantic entailment verification, authentication and production deployment are not implemented.
 - Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
