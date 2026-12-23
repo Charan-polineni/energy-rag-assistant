@@ -55,7 +55,7 @@ class ApiTests(unittest.TestCase):
 
     def test_health_and_unknown_route(self):
         self.assertEqual(self.request("GET", "/health"),
-                         (200, {"status": "ok", "mode": "local-evidence-only"}))
+                         (200, {"status": "ok", "generation_provider": "mock"}))
         self.assertEqual(self.request("GET", "/unknown")[0], 404)
 
     def test_success_returns_cited_verbatim_evidence(self):
