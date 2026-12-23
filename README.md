@@ -183,3 +183,19 @@ python api.py --port 8080
 On Windows PowerShell, use `$env:ENERGY_RAG_GENERATION_PROVIDER="bedrock"` and `$env:AWS_REGION="us-east-1"`. The AWS identity needs permission to invoke the selected Bedrock model in that region. Do not commit AWS keys or other credentials.
 
 The live adapter sends the retrieved evidence to Claude and asks it to select one complete verbatim passage. The existing citation validator remains authoritative: generated paraphrases, unsupported citations, malformed responses, and provider failures are rejected and fall back to evidence-only output. This is intentionally conservative extractive generation; it does not yet claim semantic entailment or free-form synthesis. Live Bedrock calls can incur AWS charges. The offline test suite uses a fake Bedrock client and makes no cloud calls.
+
+## Optional semantic retrieval with Titan embeddings
+
+The default retriever remains dependency-free BM25. To build a local SQLite vector index using Amazon Titan Text Embeddings V2, install the optional Bedrock SDK, configure AWS credentials and a region, and run:
+
+```bash
+python -m pip install -r requirements-bedrock.txt
+export AWS_REGION=us-east-1
+python build_vector_index.py
+export ENERGY_RAG_RETRIEVAL_PROVIDER=bedrock
+python api.py --port 8080
+```
+
+The builder embeds the fictional demo passages and stores vectors locally in `data/energy_vectors.sqlite3`. The API embeds each query with the same Titan model and ranks stored passages by cosine similarity while preserving source names and word offsets. Override `BEDROCK_EMBEDDING_MODEL_ID` or `ENERGY_RAG_VECTOR_DB` if needed. Rebuild the index when the source documents or embedding model changes. Titan embedding requests and Claude generation requests can incur separate AWS charges. Unit tests use deterministic fake embeddings and do not call AWS.
+
+The local SQLite store is intentionally small and single-node; it is not a managed vector database. The project now demonstrates an optional embedding/vector retrieval path, but does not claim production scale, semantic entailment verification, or a deployed service.
