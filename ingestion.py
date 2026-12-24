@@ -24,6 +24,7 @@ def load_text_documents(directory, *, max_files=MAX_FILES,
 
     documents = {}
     total_bytes = 0
+    seen_files = 0
     for current, dirs, filenames in os.walk(root, followlinks=False):
         current_path = Path(current)
         dirs[:] = sorted(name for name in dirs
@@ -33,7 +34,8 @@ def load_text_documents(directory, *, max_files=MAX_FILES,
             if path.is_symlink() or path.suffix.lower() != ".txt":
                 continue
             relative = path.relative_to(root).as_posix()
-            if len(documents) >= max_files:
+            seen_files += 1
+            if seen_files > max_files:
                 raise ValueError("document corpus exceeds file-count limit")
             size = path.stat().st_size
             if size > max_file_bytes:
