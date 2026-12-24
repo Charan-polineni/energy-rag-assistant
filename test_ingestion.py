@@ -44,6 +44,12 @@ class IngestionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "file-count"):
             load_text_documents(self.root, max_files=1)
 
+    def test_empty_text_files_still_count_toward_file_limit(self):
+        (self.root / "a.txt").write_text("", encoding="utf-8")
+        (self.root / "b.txt").write_text("useful", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "file-count"):
+            load_text_documents(self.root, max_files=1)
+
     def test_rejects_invalid_utf8(self):
         (self.root / "invalid.txt").write_bytes(bytes([255]))
         with self.assertRaisesRegex(ValueError, "UTF-8"):
