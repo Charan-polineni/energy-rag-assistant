@@ -1,6 +1,6 @@
 # Energy RAG Assistant
 
-A local Python prototype for retrieving cited evidence from fictional energy operations documents. It provides a CLI, a loopback HTTP API, and a reproducible lexical retrieval benchmark. It is an evidence-only baseline, not a deployed LLM or vector-search service.
+A local Python RAG prototype for fictional energy operations documents. It provides BM25 lexical retrieval by default, optional Amazon Titan embeddings with a persistent SQLite vector index, source-aware evidence, a loopback HTTP API, a reproducible retrieval benchmark, and optional Claude generation through Amazon Bedrock. It is not a production deployment.
 
 ## Quick start
 
@@ -155,7 +155,54 @@ text as untrusted data; serialization alone does not prevent prompt injection.
 
 - Lexical matching misses synonyms and can favor repetitive passages.
 - Scores are not calibrated confidence estimates.
-- No LLM generation, cloud integration, authentication or production deployment is implemented by this baseline. The local API returns verbatim evidence, which is not a guarantee that the question is answered.
+- The default path is offline BM25 and evidence-only. Optional Bedrock modes provide Titan embeddings with local SQLite vector retrieval and Claude extractive generation. Semantic entailment verification, authentication and production deployment are not implemented.
 - Future work: richer evaluation datasets, hybrid retrieval, and grounded answer generation with abstention.
 
 Use synthetic or authorized documents only; do not commit operational secrets or confidential data.
+
+## Grounded generation: offline default and optional Bedrock adapter
+
+The `/v1/grounded-answer` route uses a deterministic mock by default, so the complete API and citation-validation path can be tested without credentials or cloud costs. Run `python -m unittest -v test_grounded_generation test_bedrock_adapter`. See [the generation contract and limitations](docs/mock-first-grounded-generation.md).
+
+Start the local API and exercise the offline route:
+
+```sh
+curl -X POST http://127.0.0.1:8080/v1/grounded-answer \\\
+  -H 'Content-Type: application/json' \\\
+  -d '{"query":"pump pressure"}'
+```
+
+An optional Amazon Bedrock Claude adapter is also implemented below. It is selected with `ENERGY_RAG_GENERATION_PROVIDER=bedrock`; it is deliberately extractive and subject to the same citation validator and evidence-only fallback. The offline mock remains the default. Tests use fake clients and do not make AWS calls.
+
+## Optional live Amazon Bedrock generation
+
+The default provider remains the deterministic offline mock. To enable a live Claude call through Amazon Bedrock, install the optional SDK and configure AWS credentials using your normal AWS profile, IAM role, or environment-based credential chain:
+
+```bash
+python -m pip install -r requirements-bedrock.txt
+export ENERGY_RAG_GENERATION_PROVIDER=bedrock
+export AWS_REGION=us-east-1
+# Optional override; default is Claude 3.5 Haiku on Bedrock
+export BEDROCK_MODEL_ID=anthropic.claude-3-5-haiku-20241022-v1:0
+python api.py --port 8080
+```
+
+On Windows PowerShell, use `$env:ENERGY_RAG_GENERATION_PROVIDER="bedrock"` and `$env:AWS_REGION="us-east-1"`. The AWS identity needs permission to invoke the selected Bedrock model in that region. Do not commit AWS keys or other credentials.
+
+The live adapter sends the retrieved evidence to Claude and asks it to select one complete verbatim passage. The existing citation validator remains authoritative: generated paraphrases, unsupported citations, malformed responses, and provider failures are rejected and fall back to evidence-only output. This is intentionally conservative extractive generation; it does not yet claim semantic entailment or free-form synthesis. Live Bedrock calls can incur AWS charges. The offline test suite uses a fake Bedrock client and makes no cloud calls.
+
+## Optional semantic retrieval with Titan embeddings
+
+The default retriever remains dependency-free BM25. To build a local SQLite vector index using Amazon Titan Text Embeddings V2, install the optional Bedrock SDK, configure AWS credentials and a region, and run:
+
+```bash
+python -m pip install -r requirements-bedrock.txt
+export AWS_REGION=us-east-1
+python build_vector_index.py
+export ENERGY_RAG_RETRIEVAL_PROVIDER=bedrock
+python api.py --port 8080
+```
+
+The builder embeds the fictional demo passages and stores vectors locally in `data/energy_vectors.sqlite3`. The API embeds each query with the same Titan model and ranks stored passages by cosine similarity while preserving source names and word offsets. Override `BEDROCK_EMBEDDING_MODEL_ID` or `ENERGY_RAG_VECTOR_DB` if needed. Rebuild the index when the source documents or embedding model changes. Titan embedding requests and Claude generation requests can incur separate AWS charges. Unit tests use deterministic fake embeddings and do not call AWS.
+
+The local SQLite store is intentionally small and single-node; it is not a managed vector database. The project now demonstrates an optional embedding/vector retrieval path, but does not claim production scale, semantic entailment verification, or a deployed service.

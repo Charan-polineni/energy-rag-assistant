@@ -1,4 +1,4 @@
-"""Integration tests against an ephemeral loopback HTTP server."""
+""""Integration tests against an ephemeral loopback HTTP server."""
 import http.client
 from http.server import ThreadingHTTPServer
 import json
@@ -55,7 +55,7 @@ class ApiTests(unittest.TestCase):
 
     def test_health_and_unknown_route(self):
         self.assertEqual(self.request("GET", "/health"),
-                         (200, {"status": "ok", "mode": "local-evidence-only"}))
+                         (200, {"status": "ok", "generation_provider": "mock", "retrieval_provider": "bm25"}))
         self.assertEqual(self.request("GET", "/unknown")[0], 404)
 
     def test_success_returns_cited_verbatim_evidence(self):
@@ -72,6 +72,28 @@ class ApiTests(unittest.TestCase):
                          [1]["citations"][0]["source"], "solar-log.txt")
         self.assertEqual(self.post({"query": "solar", "max_chars": 0})[1]["reason"],
                          "evidence_budget_exceeded")
+
+    def test_grounded_generation_http_endpoint(self):
+        status, result = self.request(
+            "POST", "/v1/grounded-answer", json.dumps({"query": "pump pressure"})
+        )
+        expected = answer_question(INDEX, "pump pressure")
+        self.assertEqual(status, 200)
+        self.assertEqual(result["status"], "grounded")
+        self.assertEqual(result["answer"], expected["answer"])
+        self.assertEqual(result["citations"], [
+            {"source": expected["citations"][0]["source"],
+             "start_word": expected["citations"][0]["start_word"]}
+        ])
+
+    def test_grounded_generation_endpoint_abstains_without_evidence(self):
+        status, result = self.request(
+            "POST", "/v1/grounded-answer", json.dumps({"query": "unrelated gearbox"})
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(result["status"], "abstained")
+        self.assertIsNone(result["answer"])
+        self.assertEqual(result["citations"], [])
 
     def test_validation(self):
         for data in ({}, {"query": " "}, {"query": 2}, {"query": "x", "k": True},
