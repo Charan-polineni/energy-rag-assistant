@@ -31,6 +31,27 @@ print(retrieve("pump pressure", passages, k=2))
 
 Expected result: `[("Inspect pump pressure", 2), ("Pump maintenance", 1)]`.
 
+## Optional local text corpus
+
+The CLI, HTTP API, and Titan vector-index builder use fictional examples by default. To ingest an authorized local text corpus, set `ENERGY_RAG_DOCS_DIR` to a directory containing UTF-8 `.txt` files (nested directories are supported). The loader uses sorted relative source IDs, skips symlinks and non-text files, rejects invalid UTF-8, and enforces limits of 1,000 files, 1 MB per file, and 10 MB total. Empty corpora are rejected.
+
+Example on macOS/Linux:
+
+```bash
+export ENERGY_RAG_DOCS_DIR=./private-corpus
+python demo.py "pump pressure"
+python api.py --port 8080
+```
+
+PowerShell:
+
+```powershell
+$env:ENERGY_RAG_DOCS_DIR="./private-corpus"
+python demo.py "pump pressure"
+```
+
+The corpus is read locally and is not copied into the repository. Keep confidential or employer data out of this public demo. These limits reduce accidental resource use; they are not malware scanning or a complete document-security boundary. When using Titan retrieval, rebuild the local vector index after changing the corpus.
+
 ## Run the local demo
 
 ```sh
