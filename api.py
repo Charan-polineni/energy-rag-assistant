@@ -4,12 +4,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 
 from answer import answer_question
-from demo import DOCUMENTS, DOMAIN_ALIASES
+from demo import DOMAIN_ALIASES, load_documents
 from grounded_generation import generate_grounded_answer
 from bedrock_adapter import create_adapter_from_env
 from sqlite_vector_index import create_retriever_from_env
 
 MAX_REQUEST_BYTES = 8192
+DOCUMENTS = load_documents()
 INDEX = create_retriever_from_env(DOCUMENTS)
 MODEL_ADAPTER = create_adapter_from_env()
 

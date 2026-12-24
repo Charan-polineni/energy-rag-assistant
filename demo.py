@@ -1,9 +1,11 @@
 """Run a local retrieval demo with fictional energy operations documents."""
 import argparse
+import os
 import sys
 
 from context import build_evidence
 from source_index import SourceIndex
+from ingestion import load_text_documents
 
 
 DOCUMENTS = {
@@ -11,6 +13,11 @@ DOCUMENTS = {
     "wind-log.txt": "The sample wind turbine log records rotor speed and vibration.",
     "solar-log.txt": "The sample solar array log records inverter status and daily output.",
 }
+
+
+def load_documents():
+    directory = os.getenv("ENERGY_RAG_DOCS_DIR")
+    return load_text_documents(directory) if directory else DOCUMENTS
 
 
 # Illustrative domain vocabulary used by the demo and benchmark.
@@ -28,7 +35,7 @@ def main(argv=None):
     if args.max_chars < 0:
         parser.error("--max-chars must be nonnegative")
     aliases = DOMAIN_ALIASES if args.expand else None
-    hits = SourceIndex(DOCUMENTS).search(args.query, aliases=aliases)
+    hits = SourceIndex(load_documents()).search(args.query, aliases=aliases)
     bundle = build_evidence(hits, args.max_chars)
     if not bundle.citations:
         print("No evidence found within the budget.", file=sys.stderr)

@@ -2,7 +2,7 @@
 import os
 
 from bedrock_embeddings import BedrockTitanEmbedder
-from demo import DOCUMENTS
+from demo import load_documents
 from sqlite_vector_index import SQLiteVectorIndex
 
 
@@ -18,7 +18,7 @@ def main():
     database_path = os.getenv("ENERGY_RAG_VECTOR_DB", "data/energy_vectors.sqlite3")
     client = boto3.client("bedrock-runtime", region_name=region)
     index = SQLiteVectorIndex(database_path, BedrockTitanEmbedder(client, model_id=model_id))
-    count = index.index_documents(DOCUMENTS)
+    count = index.index_documents(load_documents())
     print(f"Indexed {count} passages into {database_path} using {model_id}.")
 
 
