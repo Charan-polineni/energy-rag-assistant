@@ -227,3 +227,25 @@ python api.py --port 8080
 The builder embeds the fictional demo passages and stores vectors locally in `data/energy_vectors.sqlite3`. The API embeds each query with the same Titan model and ranks stored passages by cosine similarity while preserving source names and word offsets. Override `BEDROCK_EMBEDDING_MODEL_ID` or `ENERGY_RAG_VECTOR_DB` if needed. Rebuild the index when the source documents or embedding model changes. Titan embedding requests and Claude generation requests can incur separate AWS charges. Unit tests use deterministic fake embeddings and do not call AWS.
 
 The local SQLite store is intentionally small and single-node; it is not a managed vector database. The project now demonstrates an optional embedding/vector retrieval path, but does not claim production scale, semantic entailment verification, or a deployed service.
+
+
+## Compare retrieval before and after a change
+
+Run `python retrieval_regression.py --demo` to compare two fictional document
+versions with different alias settings. The overall hit rate is 0.8 in both
+runs, but the wind query loses its expected source and the solar query gains
+one. The command exits with code 1 because a labeled source was lost.
+
+For local UTF-8 text corpora, provide two directories and a JSON object mapping
+each question to its expected relative source ID, for example
+`{"pump pressure": "pump.txt"}`.
+
+```bash
+python retrieval_regression.py --baseline-dir before --candidate-dir after --labels labels.json
+```
+
+Use `--expand-baseline` or `--expand-candidate` to enable the demo aliases
+for either run. `--k` defaults to 3. Exit code 0 means no labeled source was
+lost, 1 means at least one was lost, and 2 indicates invalid input. The report
+includes ranks and gains as well as losses. It checks source retrieval for
+positive labels only. It does not evaluate answer quality or abstention.
