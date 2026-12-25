@@ -1,4 +1,5 @@
 """Persistent SQLite vector retrieval with source-aware citations."""
+from contextlib import closing
 import json
 import math
 import os
@@ -18,7 +19,7 @@ class SQLiteVectorIndex:
         self.embedder = embedder
         self.model_id = getattr(embedder, "model_id", "custom")
         Path(self.database_path).parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self.database_path) as connection:
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS passages (
                     source TEXT NOT NULL,
@@ -47,7 +48,7 @@ class SQLiteVectorIndex:
                              json.dumps(vector, separators=(",", ":"))))
                 if end == len(words):
                     break
-        with sqlite3.connect(self.database_path) as connection:
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
             connection.execute("DELETE FROM passages WHERE model_id = ?", (self.model_id,))
             connection.executemany(
                 "INSERT INTO passages(source,start_word,text,model_id,embedding) "
@@ -73,7 +74,7 @@ class SQLiteVectorIndex:
         # Explicit lexical aliases are not applied to semantic vector search.
         del aliases
         query_vector = self.embedder.embed(query)
-        with sqlite3.connect(self.database_path) as connection:
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
             rows = connection.execute(
                 "SELECT source,start_word,text,embedding FROM passages WHERE model_id = ?",
                 (self.model_id,),

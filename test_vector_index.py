@@ -41,6 +41,12 @@ class VectorIndexTests(unittest.TestCase):
         hits = self.index.search("wind")
         self.assertEqual([hit.passage.source for hit in hits], ["weather.txt"])
 
+    def test_database_can_be_removed_after_operations(self):
+        self.index.index_documents({"pump.txt": "Inspect pump pressure."}, chunk_size=20, overlap=0)
+        self.index.search("pump pressure")
+        Path(self.database).unlink()
+        self.assertFalse(Path(self.database).exists())
+
     def test_empty_query_and_invalid_k(self):
         self.index.index_documents({"pump.txt": "Inspect pump pressure."}, chunk_size=20, overlap=0)
         self.assertEqual(self.index.search(" "), [])
