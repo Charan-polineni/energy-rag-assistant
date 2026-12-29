@@ -111,9 +111,7 @@ flowchart LR
 The server is bound to 127.0.0.1 and accepts requests up to 8 KiB, with a
 1000-character query limit. It has no authentication, TLS, production rate
 limiting, or entitlement checks. Do not expose this reference server on a
-network or use confidential operational documents. No external API calls or
-credentials are needed; the legacy requirements list is not needed or
-validated for this dependency-free demo.
+network or use confidential operational documents. No external API calls or credentials are needed for this dependency-free demo.
 
 ## Measure retrieval on the demo data
 
