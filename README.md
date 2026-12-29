@@ -255,3 +255,9 @@ and reciprocal rank fusion on 32 EIA articles and 64 labeled questions.
 See [the methodology, source attribution and measured results](benchmarks/eia/README.md)
 and [the per-question report](benchmarks/eia/results.json).
 The embedding baseline uses no pretrained semantic model or cloud service.
+
+## Design decisions
+
+Use BM25 as the offline baseline so retrieval can be inspected without credentials. The hashed vector comparison is lexical. Optional Titan and Claude adapters demonstrate an AWS integration path and can incur charges.
+
+A trained embedding model and a larger independently labeled question set would better assess semantic retrieval. Production deployment would also need authentication, authorization, observability and managed infrastructure.
