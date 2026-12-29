@@ -1,0 +1,14 @@
+Types of reactors
+Source: U.S. Energy Information Administration
+https://www.eia.gov/energyexplained/nuclear/nuclear-power-plants-types-of-reactors.php
+
+What is a nuclear reactor?
+Nuclear reactors are machines that contain and control nuclear chain reactions while releasing heat at a controlled rate. A nuclear power plant uses the heat a nuclear reactor produces to turn water into steam, which then drives turbine generators that generate electricity. Nuclear power plants in the United States have either a boiling-water reactor or a pressurized-water reactor.
+Boiling-water nuclear reactors
+In a boiling-water reactor, the reactor core heats water, which turns directly into steam in the reactor vessel. The steam is used to power a turbine generator.
+Pressurized-water nuclear reactors
+In a pressurized-water reactor, the reactor core heats water and keeps it under pressure to prevent the water from turning into steam. This hot radioactive water flows through tubes in a steam generator.
+A steam generator is a giant cylinder filled with nonradioactive water (or clean water). Inside the giant water-filled cylinder are thousands of tubes filled with the hot radioactive water from the reactor core that eventually bring the clean water to a boil and turn it into steam.
+The radioactive water flows back to the reactor core to be reheated, and once reheated, returns to the steam generator. The clean water may come from several sources, such as oceans, lakes, or rivers.
+Small modular reactors
+The U.S. Department of Energy is supporting the design, certification, and commercialization of small modular reactors (SMRs). SMRs are about one-third the size of the reactors that are operating and under construction in the United States. SMRs have simple, compact designs that can be assembled in a factory and transported by train or truck to the power plant site. The size and simplicity of the SMRs could reduce the time it takes to construct a new nuclear power plant.

@@ -1,0 +1,600 @@
+{
+  "documents": 32,
+  "queries": 64,
+  "k": 3,
+  "metrics": {
+    "bm25": {
+      "hit_rate": 0.984375,
+      "mrr": 0.9166666666666666,
+      "misses": 1
+    },
+    "hashed_embedding": {
+      "hit_rate": 0.984375,
+      "mrr": 0.8463541666666666,
+      "misses": 1
+    },
+    "hybrid_rrf": {
+      "hit_rate": 1.0,
+      "mrr": 0.9114583333333334,
+      "misses": 0
+    }
+  },
+  "results": [
+    {
+      "query": "How is natural gas stored underground?",
+      "expected": "delivery-and-storage.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What steps prepare wellhead gas for delivery and storage?",
+      "expected": "delivery-and-storage.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do compressor stations move natural gas through pipelines?",
+      "expected": "natural-gas-pipelines.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What is the difference between interstate and intrastate gas pipelines?",
+      "expected": "natural-gas-pipelines.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "Why is natural gas cooled into LNG?",
+      "expected": "liquefied-natural-gas.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How is liquefied natural gas regasified for delivery?",
+      "expected": "liquefied-natural-gas.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Where does the United States obtain its natural gas supply?",
+      "expected": "where-our-natural-gas-comes-from.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "How has domestic natural gas production changed US supply?",
+      "expected": "where-our-natural-gas-comes-from.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does nuclear fission generate electricity in a power plant?",
+      "expected": "nuclear-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What role does steam play in a nuclear generating station?",
+      "expected": "nuclear-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": null,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do boiling water and pressurized water reactors differ?",
+      "expected": "nuclear-power-plants-types-of-reactors.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Which two reactor designs are used in US nuclear plants?",
+      "expected": "nuclear-power-plants-types-of-reactors.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What are the front and back ends of the nuclear fuel cycle?",
+      "expected": "the-nuclear-fuel-cycle.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What happens to spent nuclear fuel after a reactor uses it?",
+      "expected": "the-nuclear-fuel-cycle.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 3,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "Where does the United States get uranium fuel?",
+      "expected": "where-our-uranium-comes-from.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "How much US uranium comes from domestic production versus imports?",
+      "expected": "where-our-uranium-comes-from.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Which US regions have the most hydroelectric capacity?",
+      "expected": "where-hydropower-is-generated.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Where in the United States is hydropower generation concentrated?",
+      "expected": "where-hydropower-is-generated.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How can dams affect fish migration?",
+      "expected": "hydropower-and-the-environment.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What environmental effects can a hydropower reservoir cause?",
+      "expected": "hydropower-and-the-environment.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does tidal power use rising and falling water?",
+      "expected": "tidal-power.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What is a tidal barrage used for?",
+      "expected": "tidal-power.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How can ocean waves be converted to electricity?",
+      "expected": "wave-power.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What devices capture energy from the movement of waves?",
+      "expected": "wave-power.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do wind turbine blades turn a generator?",
+      "expected": "electricity-generation-from-wind.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 3,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "What factors contributed to growth in wind electricity generation?",
+      "expected": "electricity-generation-from-wind.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What makes a location suitable for a wind farm?",
+      "expected": "where-wind-power-is-harnessed.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Where is wind power harnessed in the United States?",
+      "expected": "where-wind-power-is-harnessed.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 3,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "What are horizontal-axis and vertical-axis wind turbines?",
+      "expected": "types-of-wind-turbines.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Which wind turbine design has a vertical rotor axis?",
+      "expected": "types-of-wind-turbines.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How did people use wind energy before electricity generation?",
+      "expected": "history-of-wind-power.txt",
+      "ranks_at_k": {
+        "bm25": 3,
+        "hashed_embedding": 3,
+        "hybrid_rrf": 3
+      }
+    },
+    {
+      "query": "When did early wind machines begin generating electricity?",
+      "expected": "history-of-wind-power.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 3,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "Where are high temperature geothermal resources commonly found?",
+      "expected": "where-geothermal-energy-is-found.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does heat from underground reach the surface naturally?",
+      "expected": "where-geothermal-energy-is-found.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What are the main uses of geothermal energy?",
+      "expected": "use-of-geothermal-energy.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How can geothermal heat be used directly without generating electricity?",
+      "expected": "use-of-geothermal-energy.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do dry steam, flash steam and binary geothermal plants differ?",
+      "expected": "geothermal-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What type of geothermal plant heats a second liquid with a lower boiling point?",
+      "expected": "geothermal-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does a ground source heat pump heat and cool a building?",
+      "expected": "geothermal-heat-pumps.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Why can geothermal heat pumps use the stable temperature of the ground?",
+      "expected": "geothermal-heat-pumps.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do photovoltaic cells produce electric current?",
+      "expected": "photovoltaics-and-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does an inverter convert solar panel direct current to alternating current?",
+      "expected": "photovoltaics-and-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does solar radiation vary across the United States?",
+      "expected": "where-solar-is-found.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Can solar energy be used in locations with cloudy weather?",
+      "expected": "where-solar-is-found.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do concentrating solar thermal power plants make electricity?",
+      "expected": "solar-thermal-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What is the role of mirrors in a solar power tower?",
+      "expected": "solar-thermal-power-plants.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do solar thermal collectors heat water?",
+      "expected": "solar-thermal-collectors.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do passive and active solar heating systems differ?",
+      "expected": "solar-thermal-collectors.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How is wood waste used as a source of energy?",
+      "expected": "wood-and-wood-waste.txt",
+      "ranks_at_k": {
+        "bm25": 2,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "What industries burn wood residues to produce heat and electricity?",
+      "expected": "wood-and-wood-waste.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How is energy recovered from municipal solid waste?",
+      "expected": "waste-to-energy.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "How do waste-to-energy facilities produce usable electricity?",
+      "expected": "waste-to-energy.txt",
+      "ranks_at_k": {
+        "bm25": 3,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 2
+      }
+    },
+    {
+      "query": "What happens inside a municipal waste combustion plant?",
+      "expected": "waste-to-energy-in-depth.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "Where is ash collected in a mass-burn waste-to-energy plant?",
+      "expected": "waste-to-energy-in-depth.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does decomposition produce landfill gas and biogas?",
+      "expected": "landfill-gas-and-biogas.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What gases are commonly present in landfill gas?",
+      "expected": "landfill-gas-and-biogas.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How are electrons involved in electric charge?",
+      "expected": "the-science-of-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What charges do protons, neutrons and electrons carry?",
+      "expected": "the-science-of-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does a moving magnetic field induce electric current?",
+      "expected": "magnets-and-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How are magnets used in an electrical generator?",
+      "expected": "magnets-and-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How do transformers change voltage in an electric circuit?",
+      "expected": "batteries-circuits-and-transformers.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How does a battery supply electricity to a closed circuit?",
+      "expected": "batteries-circuits-and-transformers.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 1,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "What is the difference between a kilowatt and a kilowatt-hour?",
+      "expected": "measuring-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": null,
+        "hybrid_rrf": 1
+      }
+    },
+    {
+      "query": "How is electrical energy consumption measured in kilowatt-hours?",
+      "expected": "measuring-electricity.txt",
+      "ranks_at_k": {
+        "bm25": 1,
+        "hashed_embedding": 2,
+        "hybrid_rrf": 1
+      }
+    }
+  ]
+}

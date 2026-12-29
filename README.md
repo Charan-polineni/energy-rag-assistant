@@ -247,3 +247,11 @@ for either run. `--k` defaults to 3. Exit code 0 means no labeled source was
 lost, 1 means at least one was lost, and 2 indicates invalid input. The report
 includes ranks and gains as well as losses. It checks source retrieval for
 positive labels only. It does not evaluate answer quality or abstention.
+
+## Public energy retrieval benchmark
+
+Run `python eia_benchmark.py` to compare BM25, local hashed lexical embeddings
+and reciprocal rank fusion on 32 EIA articles and 64 labeled questions.
+See [the methodology, source attribution and measured results](benchmarks/eia/README.md)
+and [the per-question report](benchmarks/eia/results.json).
+The embedding baseline uses no pretrained semantic model or cloud service.

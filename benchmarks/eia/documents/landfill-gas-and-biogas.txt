@@ -1,0 +1,31 @@
+Landfill gas and biogas
+Source: U.S. Energy Information Administration
+https://www.eia.gov/energyexplained/biomass/landfill-gas-and-biogas.php
+
+What is biogas?
+Biogas, which is also called renewable natural gas (RNG) or biomethane, is an energy-rich gas produced from biomass. Biogas is made up mostly of methane (CH4) (the main compound in fossil-based natural gas) and carbon dioxide (CO2). The composition of biogas varies from 45%–65% methane, depending on the material (feedstock) used to produce the biogas. Biogas is produced from biomass primarily through two processes: anaerobic decomposition and thermochemical conversion.
+Raw biogas can be burned directly as a fuel for heating or for generating electricity for onsite use or for sale to the electric power grid. Raw biogas must be treated to produce RNG before it can be used in place of fossil-based natural gas. RNG can be used to produce compressed natural gas (CNG) or it can be injected into natural gas pipelines. RNG treatment includes removing moisture and reducing:
+Nitrogen
+CO2
+Trace amounts of siloxanes, volatile organic compounds, and hydrogen sulfide
+The resulting RNG has a methane content of at least 90%. RNG injected into natural gas pipelines has a methane content of 96%–98%.
+Producing biogas
+Anaerobic decomposition
+Anaerobic bacteria—bacteria that live without the presence of free oxygen—occur naturally in:
+Soil
+Bodies of water such as swamps and lakes
+Digestive tracts of humans and animals
+Anaerobic decomposition, which is often used on farms or livestock operations, occurs when these bacteria eat and break down, or digest, biomass and produce biogas. Biogas can also be produced under controlled conditions in special tanks called anaerobic digesters. Digestate, the material remaining after anaerobic digestion is complete, is rich in nutrients and can be used as a fertilizer.
+Biogas from sewage and industrial wastewater treatment
+Many municipal sewage treatment plants and manufacturers, such as paper mills, food processors, and breweries, use anaerobic digesters as part of their waste treatment processes. Some sewage treatment plants and industrial facilities collect and use the biogas produced in anaerobic digesters to heat the digesters, which enhances the anaerobic digestion process and destroys pathogens. Some facilities use biogas to generate electricity to use at the facility or to sell to the electric power grid.
+Biogas from animal waste
+Some dairy farms and livestock operations use anaerobic digesters to produce biogas from manure and from used bedding material in their barns. Some livestock farmers cover their manure holding ponds (also called manure lagoons) to capture the biogas that forms in the lagoons. The methane in the biogas can be burned to heat water and the air inside buildings and to generate electricity for the farm in diesel-engine generators.
+Thermochemical conversion
+Thermochemical conversion, which is often used at landfills, involves using heat to break down biomass into useable energy.
+Biogas in landfills
+Landfills for municipal solid waste (MSW) are a source of biogas. Biogas is produced naturally by anaerobic bacteria in MSW landfills and is called landfill gas. Landfill gas with a high methane content can be dangerous to people and the environment because methane is flammable. Methane is also a strong greenhouse gas. Biogas contains small amounts of hydrogen sulfide, a noxious and potentially toxic compound when in high concentrations.
+In the United States, regulations under the Clean Air Act require MSW landfills of a certain size to install and operate a landfill gas collection and control system. Some landfills reduce landfill gas emissions by capturing and burning—or flaring—the landfill gas. Burning the methane in landfill gas produces CO2, but CO2 is not as strong a greenhouse gas as methane. Many landfills remove moisture, siloxane, and sulfur from the biogas to generate electricity and some treat the biogas further to produce RNG.
+Biogas in the United States
+Most of the biogas consumed in the United States is produced from anaerobic decomposition and is used for electricity generation. Biogas qualifies as a renewable fuel for electricity generation in some state renewable portfolio standards. It also qualifies under the U.S. Renewable Fuel Standard Program as an advanced or cellulosic biofuel and under California’s Low Carbon Fuel Standard as a feedstock for low-carbon fuels.
+On June 21, 2023, the U.S. Environmental Protection Agency (EPA) announced a final rule that established biofuel volume requirements and standards for cellulosic biofuel for 2023–25 as part of the RFS program. The cellulosic biofuel category primarily applies to RNG. RNG is fully interchangeable with fossil-based natural gas and can be injected into natural gas pipelines or used to fuel natural gas vehicles.
+Biomass can be converted to a gas through gasification. The U.S. Department of Energy supports research on biomass gasification for hydrogen production.

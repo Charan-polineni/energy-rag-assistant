@@ -1,0 +1,194 @@
+[
+  {
+    "file": "delivery-and-storage.txt",
+    "title": "Delivery and storage",
+    "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php",
+    "topic": "natural-gas"
+  },
+  {
+    "file": "natural-gas-pipelines.txt",
+    "title": "Natural gas pipelines",
+    "url": "https://www.eia.gov/energyexplained/natural-gas/natural-gas-pipelines.php",
+    "topic": "natural-gas"
+  },
+  {
+    "file": "liquefied-natural-gas.txt",
+    "title": "Liquefied natural gas",
+    "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php",
+    "topic": "natural-gas"
+  },
+  {
+    "file": "where-our-natural-gas-comes-from.txt",
+    "title": "Where our natural gas comes from",
+    "url": "https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php",
+    "topic": "natural-gas"
+  },
+  {
+    "file": "nuclear-power-plants.txt",
+    "title": "Nuclear power plants",
+    "url": "https://www.eia.gov/energyexplained/nuclear/nuclear-power-plants.php",
+    "topic": "nuclear"
+  },
+  {
+    "file": "nuclear-power-plants-types-of-reactors.txt",
+    "title": "Types of reactors",
+    "url": "https://www.eia.gov/energyexplained/nuclear/nuclear-power-plants-types-of-reactors.php",
+    "topic": "nuclear"
+  },
+  {
+    "file": "the-nuclear-fuel-cycle.txt",
+    "title": "The nuclear fuel cycle",
+    "url": "https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php",
+    "topic": "nuclear"
+  },
+  {
+    "file": "where-our-uranium-comes-from.txt",
+    "title": "Where our uranium comes from",
+    "url": "https://www.eia.gov/energyexplained/nuclear/where-our-uranium-comes-from.php",
+    "topic": "nuclear"
+  },
+  {
+    "file": "where-hydropower-is-generated.txt",
+    "title": "Where hydropower is generated",
+    "url": "https://www.eia.gov/energyexplained/hydropower/where-hydropower-is-generated.php",
+    "topic": "hydropower"
+  },
+  {
+    "file": "hydropower-and-the-environment.txt",
+    "title": "Hydropower and the environment",
+    "url": "https://www.eia.gov/energyexplained/hydropower/hydropower-and-the-environment.php",
+    "topic": "hydropower"
+  },
+  {
+    "file": "tidal-power.txt",
+    "title": "Tidal power",
+    "url": "https://www.eia.gov/energyexplained/hydropower/tidal-power.php",
+    "topic": "hydropower"
+  },
+  {
+    "file": "wave-power.txt",
+    "title": "Wave power",
+    "url": "https://www.eia.gov/energyexplained/hydropower/wave-power.php",
+    "topic": "hydropower"
+  },
+  {
+    "file": "electricity-generation-from-wind.txt",
+    "title": "Electricity generation from wind",
+    "url": "https://www.eia.gov/energyexplained/wind/electricity-generation-from-wind.php",
+    "topic": "wind"
+  },
+  {
+    "file": "where-wind-power-is-harnessed.txt",
+    "title": "Where wind power is harnessed",
+    "url": "https://www.eia.gov/energyexplained/wind/where-wind-power-is-harnessed.php",
+    "topic": "wind"
+  },
+  {
+    "file": "types-of-wind-turbines.txt",
+    "title": "Types of wind turbines",
+    "url": "https://www.eia.gov/energyexplained/wind/types-of-wind-turbines.php",
+    "topic": "wind"
+  },
+  {
+    "file": "history-of-wind-power.txt",
+    "title": "History of wind power",
+    "url": "https://www.eia.gov/energyexplained/wind/history-of-wind-power.php",
+    "topic": "wind"
+  },
+  {
+    "file": "where-geothermal-energy-is-found.txt",
+    "title": "Where geothermal energy is found",
+    "url": "https://www.eia.gov/energyexplained/geothermal/where-geothermal-energy-is-found.php",
+    "topic": "geothermal"
+  },
+  {
+    "file": "use-of-geothermal-energy.txt",
+    "title": "Use of geothermal energy",
+    "url": "https://www.eia.gov/energyexplained/geothermal/use-of-geothermal-energy.php",
+    "topic": "geothermal"
+  },
+  {
+    "file": "geothermal-power-plants.txt",
+    "title": "Geothermal power plants",
+    "url": "https://www.eia.gov/energyexplained/geothermal/geothermal-power-plants.php",
+    "topic": "geothermal"
+  },
+  {
+    "file": "geothermal-heat-pumps.txt",
+    "title": "Geothermal heat pumps",
+    "url": "https://www.eia.gov/energyexplained/geothermal/geothermal-heat-pumps.php",
+    "topic": "geothermal"
+  },
+  {
+    "file": "photovoltaics-and-electricity.txt",
+    "title": "Photovoltaics and electricity",
+    "url": "https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php",
+    "topic": "solar"
+  },
+  {
+    "file": "where-solar-is-found.txt",
+    "title": "Where solar is found and used",
+    "url": "https://www.eia.gov/energyexplained/solar/where-solar-is-found.php",
+    "topic": "solar"
+  },
+  {
+    "file": "solar-thermal-power-plants.txt",
+    "title": "Solar thermal power plants",
+    "url": "https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php",
+    "topic": "solar"
+  },
+  {
+    "file": "solar-thermal-collectors.txt",
+    "title": "Solar thermal collectors",
+    "url": "https://www.eia.gov/energyexplained/solar/solar-thermal-collectors.php",
+    "topic": "solar"
+  },
+  {
+    "file": "wood-and-wood-waste.txt",
+    "title": "Wood and wood waste",
+    "url": "https://www.eia.gov/energyexplained/biomass/wood-and-wood-waste.php",
+    "topic": "biomass"
+  },
+  {
+    "file": "waste-to-energy.txt",
+    "title": "Waste-to-energy (MSW)",
+    "url": "https://www.eia.gov/energyexplained/biomass/waste-to-energy.php",
+    "topic": "biomass"
+  },
+  {
+    "file": "waste-to-energy-in-depth.txt",
+    "title": "In depth",
+    "url": "https://www.eia.gov/energyexplained/biomass/waste-to-energy-in-depth.php",
+    "topic": "biomass"
+  },
+  {
+    "file": "landfill-gas-and-biogas.txt",
+    "title": "Landfill gas and biogas",
+    "url": "https://www.eia.gov/energyexplained/biomass/landfill-gas-and-biogas.php",
+    "topic": "biomass"
+  },
+  {
+    "file": "the-science-of-electricity.txt",
+    "title": "The science of electricity",
+    "url": "https://www.eia.gov/energyexplained/electricity/the-science-of-electricity.php",
+    "topic": "electricity"
+  },
+  {
+    "file": "magnets-and-electricity.txt",
+    "title": "Magnets and electricity",
+    "url": "https://www.eia.gov/energyexplained/electricity/magnets-and-electricity.php",
+    "topic": "electricity"
+  },
+  {
+    "file": "batteries-circuits-and-transformers.txt",
+    "title": "Batteries, circuits, and transformers",
+    "url": "https://www.eia.gov/energyexplained/electricity/batteries-circuits-and-transformers.php",
+    "topic": "electricity"
+  },
+  {
+    "file": "measuring-electricity.txt",
+    "title": "Measuring electricity",
+    "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+    "topic": "electricity"
+  }
+]
