@@ -261,3 +261,8 @@ The embedding baseline uses no pretrained semantic model or cloud service.
 Use BM25 as the offline baseline so retrieval can be inspected without credentials. The hashed vector comparison is lexical. Optional Titan and Claude adapters demonstrate an AWS integration path and can incur charges.
 
 A trained embedding model and a larger independently labeled question set would better assess semantic retrieval. Production deployment would also need authentication, authorization, observability and managed infrastructure.
+
+
+## Optional FastAPI and LangGraph interface
+
+Run the offline API with `python -m pip install -r requirements-api.txt` followed by `python -m uvicorn fastapi_app:app --host 127.0.0.1 --port 8080`. See the [setup, routing diagram, tests and local Docker instructions](docs/fastapi-workflow.md).

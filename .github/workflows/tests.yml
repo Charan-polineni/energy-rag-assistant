@@ -6,6 +6,16 @@ on:
 permissions:
   contents: read
 jobs:
+  optional-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-api.txt
+      - run: python -m unittest -v test_fastapi_app
   tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
