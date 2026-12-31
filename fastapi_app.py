@@ -23,6 +23,28 @@ class RequestBodyLimitMiddleware:
             await self.app(scope, receive, send)
             return
 
+        async def reject_oversized():
+            payload = b'{"detail":"request body too large"}'
+            await send({
+                "type": "http.response.start",
+                "status": 413,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(payload)).encode("ascii")),
+                ],
+            })
+            await send({"type": "http.response.body", "body": payload})
+
+        headers = dict(scope.get("headers", []))
+        declared_length = headers.get(b"content-length")
+        if declared_length is not None:
+            try:
+                if int(declared_length) > self.max_bytes:
+                    await reject_oversized()
+                    return
+            except ValueError:
+                pass  # Let the ASGI server handle malformed Content-Length.
+
         body = bytearray()
         while True:
             message = await receive()
@@ -31,19 +53,11 @@ class RequestBodyLimitMiddleware:
             if message["type"] != "http.request":
                 continue
 
-            body.extend(message.get("body", b""))
-            if len(body) > self.max_bytes:
-                payload = b'{"detail":"request body too large"}'
-                await send({
-                    "type": "http.response.start",
-                    "status": 413,
-                    "headers": [
-                        (b"content-type", b"application/json"),
-                        (b"content-length", str(len(payload)).encode("ascii")),
-                    ],
-                })
-                await send({"type": "http.response.body", "body": payload})
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > self.max_bytes:
+                await reject_oversized()
                 return
+            body.extend(chunk)
 
             if not message.get("more_body", False):
                 break
