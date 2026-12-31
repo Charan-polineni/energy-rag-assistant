@@ -8,6 +8,77 @@ from rag_workflow import build_workflow
 from source_index import SourceIndex
 
 
+MAX_REQUEST_BODY_BYTES = 8192
+
+
+class RequestBodyLimitMiddleware:
+    """Bound buffered HTTP request bodies, including requests without Content-Length."""
+
+    def __init__(self, app, max_bytes=MAX_REQUEST_BODY_BYTES):
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def reject_oversized():
+            payload = b'{"detail":"request body too large"}'
+            await send({
+                "type": "http.response.start",
+                "status": 413,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(payload)).encode("ascii")),
+                ],
+            })
+            await send({"type": "http.response.body", "body": payload})
+
+        headers = dict(scope.get("headers", []))
+        declared_length = headers.get(b"content-length")
+        if declared_length is not None:
+            try:
+                if int(declared_length) > self.max_bytes:
+                    await reject_oversized()
+                    return
+            except ValueError:
+                pass  # Let the ASGI server handle malformed Content-Length.
+
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            if message["type"] != "http.request":
+                continue
+
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > self.max_bytes:
+                await reject_oversized()
+                return
+            body.extend(chunk)
+
+            if not message.get("more_body", False):
+                break
+
+        buffered_body = bytes(body)
+        replayed = False
+
+        async def replay_receive():
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {
+                    "type": "http.request",
+                    "body": buffered_body,
+                    "more_body": False,
+                }
+            return {"type": "http.disconnect"}
+
+        await self.app(scope, replay_receive, send)
+
+
 class AnswerRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     query: str = Field(min_length=1, max_length=1000)
@@ -31,6 +102,7 @@ def create_app(index=None, adapter=None):
         adapter = MockExtractiveAdapter()
     workflow = build_workflow(index, adapter)
     app = FastAPI(title="Energy RAG local API", version="1.0")
+    app.add_middleware(RequestBodyLimitMiddleware, max_bytes=MAX_REQUEST_BODY_BYTES)
 
     @app.get("/health")
     def health():

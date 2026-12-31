@@ -51,6 +51,15 @@ class FastApiTests(unittest.TestCase):
             with self.subTest(payload=payload):
                 self.assertEqual(self.client.post("/v1/answer", json=payload).status_code, 422)
 
+    def test_oversized_request_body_is_rejected(self):
+        response = self.client.post(
+            "/v1/answer",
+            content=b"x" * 8193,
+            headers={"content-type": "application/json"},
+        )
+        self.assertEqual(response.status_code, 413)
+        self.assertEqual(response.json(), {"detail": "request body too large"})
+
     def test_model_failure_returns_evidence_fallback(self):
         from fastapi.testclient import TestClient
         from fastapi_app import create_app
